@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just A Little Gift ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#05030a;
+    color:#f3dfc5;
+    font-family:"Cormorant Garamond",serif;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    width:100%;
+    height:100svh;
+
+    position:relative;
+    overflow:hidden;
+
+    border:2px solid rgba(222,150,170,.5);
+    border-radius:7px;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(255,105,145,.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 90%,
+            rgba(255,185,90,.08),
+            transparent 35%
+        ),
+        #08050d;
+}
+
+/* =========================
+   CINEMATIC LIGHT
+========================= */
+
+.light{
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    left:50%;
+    top:43%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:rgba(255,125,155,.08);
+
+    filter:blur(65px);
+
+    animation:breathe 5s ease-in-out infinite;
+
+    pointer-events:none;
+}
+
+@keyframes breathe{
+
+    0%,100%{
+        opacity:.45;
+        transform:translate(-50%,-50%) scale(.9);
+    }
+
+    50%{
+        opacity:.8;
+        transform:translate(-50%,-50%) scale(1.12);
+    }
+
+}
+
+/* =========================
+   STARS
+========================= */
+
+.star{
+    position:absolute;
+
+    color:#ffd875;
+
+    text-shadow:
+        0 0 8px #ffc65d,
+        0 0 18px rgba(255,190,70,.5);
+
+    animation:twinkle 3s ease-in-out infinite;
+
+    pointer-events:none;
+}
+
+.star1{
+    top:14%;
+    left:12%;
+    font-size:13px;
+}
+
+.star2{
+    top:22%;
+    right:12%;
+    font-size:18px;
+    animation-delay:.8s;
+}
+
+.star3{
+    top:52%;
+    left:8%;
+    font-size:11px;
+    animation-delay:1.4s;
+}
+
+.star4{
+    top:63%;
+    right:8%;
+    font-size:15px;
+    animation-delay:.4s;
+}
+
+.star5{
+    bottom:16%;
+    left:14%;
+    font-size:12px;
+    animation-delay:1.8s;
+}
+
+.star6{
+    bottom:12%;
+    right:14%;
+    font-size:17px;
+    animation-delay:1s;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.25;
+        transform:scale(.7);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.2);
+    }
+
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart{
+    position:absolute;
+
+    color:#e97999;
+
+    opacity:.45;
+
+    animation:heartFloat 6s ease-in-out infinite;
+
+    pointer-events:none;
+}
+
+.heart1{
+    top:28%;
+    left:9%;
+    font-size:28px;
+}
+
+.heart2{
+    top:34%;
+    right:9%;
+    font-size:22px;
+    animation-delay:1.5s;
+}
+
+.heart3{
+    bottom:24%;
+    left:10%;
+    font-size:20px;
+    animation-delay:3s;
+}
+
+.heart4{
+    bottom:20%;
+    right:11%;
+    font-size:30px;
+    animation-delay:1s;
+}
+
+@keyframes heartFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-13px);
+    }
+
+}
+
+/* =========================
+   NAV
+========================= */
+
+.nav{
+    height:57px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 20px;
+
+    border-bottom:1px solid rgba(225,155,170,.23);
+
+    position:relative;
+    z-index:20;
+}
+
+.nav a{
+    color:#ec99aa;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:18px;
+
+    text-decoration:underline;
+
+    text-underline-offset:4px;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+
+    position:relative;
+    z-index:5;
+
+    width:100%;
+    height:calc(100% - 57px);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    text-align:center;
+
+    padding-top:34px;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.label{
+
+    font-size:12px;
+
+    letter-spacing:6px;
+
+    color:#bfa47d;
+
+    text-transform:uppercase;
+
+    opacity:0;
+
+    animation:fadeUp 1.2s ease forwards;
+
+    animation-delay:.5s;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.title{
+
+    margin-top:13px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:52px;
+
+    line-height:1;
+
+    color:#ffd88e;
+
+    text-shadow:
+        0 0 10px rgba(255,210,130,.6),
+        0 0 25px rgba(255,170,90,.25);
+
+    opacity:0;
+
+    animation:fadeUp 1.3s ease forwards;
+
+    animation-delay:1s;
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+
+.subtitle{
+
+    margin-top:8px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:29px;
+
+    color:#ed91a7;
+
+    opacity:0;
+
+    animation:fadeUp 1.2s ease forwards;
+
+    animation-delay:1.5s;
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.divider{
+
+    width:48%;
+    max-width:270px;
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    margin:17px auto;
+
+    opacity:0;
+
+    animation:fadeIn 1.2s ease forwards;
+
+    animation-delay:2s;
+}
+
+.divider::before,
+.divider::after{
+
+    content:"";
+
+    height:1px;
+
+    flex:1;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(224,143,158,.7),
+            transparent
+        );
+}
+
+.divider span{
+
+    color:#ef91a8;
+
+    font-size:16px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message{
+
+    width:88%;
+    max-width:560px;
+
+    font-size:19px;
+
+    line-height:1.45;
+
+    color:#e9dccb;
+
+    opacity:0;
+
+    animation:fadeUp 1.4s ease forwards;
+
+    animation-delay:2.3s;
+}
+
+.message .highlight{
+
+    color:#f1a0b3;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:26px;
+}
+
+/* =========================
+   SIGNATURE
+========================= */
+
+.signature{
+
+    margin-top:20px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:24px;
+
+    color:#f0c995;
+
+    opacity:0;
+
+    animation:fadeUp 1.3s ease forwards;
+
+    animation-delay:3.1s;
+}
+
+.signature span{
+    color:#ed91a7;
+}
+
+/* =========================
+   CONTINUE BUTTON
+   DIRECTLY BELOW SIGNATURE
+========================= */
+
+.continue-btn{
+
+    margin-top:14px;
+
+    width:205px;
+    height:48px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:12px;
+
+    border:1px solid rgba(242,155,170,.85);
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(180,55,85,.55),
+            rgba(80,20,40,.78)
+        );
+
+    color:#f7d7bd;
+
+    text-decoration:none;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:20px;
+
+    letter-spacing:1px;
+
+    box-shadow:
+        0 0 15px rgba(237,105,145,.20),
+        inset 0 0 15px rgba(255,160,170,.08);
+
+    opacity:0;
+
+    animation:
+        buttonAppear 1.3s ease forwards,
+        buttonGlow 2.5s ease-in-out infinite;
+
+    animation-delay:3.8s,5.2s;
+
+    z-index:15;
+
+    flex-shrink:0;
+}
+
+.continue-btn span{
+
+    font-size:25px;
+
+    color:#f0b08f;
+}
+
+.continue-btn:active{
+
+    transform:scale(.97);
+}
+
+@keyframes buttonAppear{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes buttonGlow{
+
+    0%,100%{
+        box-shadow:
+            0 0 12px rgba(237,105,145,.18),
+            inset 0 0 15px rgba(255,160,170,.08);
+    }
+
+    50%{
+        box-shadow:
+            0 0 24px rgba(237,105,145,.35),
+            inset 0 0 20px rgba(255,160,170,.12);
+    }
+
+}
+
+/* =========================
+   FINAL CINEMATIC LINE
+========================= */
+
+.final-line{
+
+    position:absolute;
+
+    bottom:72px;
+
+    left:0;
+    right:0;
+
+    text-align:center;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:21px;
+
+    color:#d9bea0;
+
+    opacity:0;
+
+    animation:fadeIn 2s ease forwards;
+
+    animation-delay:4.2s;
+}
+
+.final-line span{
+    color:#ed91a7;
+}
+
+/* =========================
+   THE END
+========================= */
+
+.the-end{
+
+    position:absolute;
+
+    bottom:28px;
+
+    left:0;
+    right:0;
+
+    text-align:center;
+
+    font-size:10px;
+
+    letter-spacing:7px;
+
+    color:#927b68;
+
+    text-transform:uppercase;
+
+    opacity:0;
+
+    animation:fadeIn 2s ease forwards;
+
+    animation-delay:5s;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#ffd77b;
+
+    box-shadow:
+        0 0 7px #ffd77b;
+
+    opacity:.4;
+
+    animation:particleMove 7s linear infinite;
+
+    pointer-events:none;
+}
+
+.p1{
+    left:20%;
+    bottom:-5%;
+}
+
+.p2{
+    left:35%;
+    bottom:-5%;
+    animation-delay:2s;
+}
+
+.p3{
+    left:52%;
+    bottom:-5%;
+    animation-delay:4s;
+}
+
+.p4{
+    left:68%;
+    bottom:-5%;
+    animation-delay:1s;
+}
+
+.p5{
+    left:82%;
+    bottom:-5%;
+    animation-delay:3s;
+}
+
+@keyframes particleMove{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.6;
+    }
+
+    80%{
+        opacity:.4;
+    }
+
+    100%{
+        transform:translateY(-100vh);
+        opacity:0;
+    }
+
+}
+
+/* =========================
+   FADE
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    .nav{
+        height:54px;
+        padding:0 14px;
+    }
+
+    .nav a{
+        font-size:17px;
+    }
+
+    .content{
+        padding-top:29px;
+    }
+
+    .label{
+        font-size:10px;
+        letter-spacing:4px;
+    }
+
+    .title{
+        font-size:46px;
+    }
+
+    .subtitle{
+        font-size:27px;
+    }
+
+    .message{
+        font-size:17px;
+        line-height:1.42;
+    }
+
+    .message .highlight{
+        font-size:24px;
+    }
+
+    .signature{
+        font-size:22px;
+        margin-top:16px;
+    }
+
+    .continue-btn{
+        margin-top:12px;
+
+        width:205px;
+        height:47px;
+
+        font-size:19px;
+    }
+
+    .final-line{
+        bottom:68px;
+        font-size:19px;
+    }
+
+    .the-end{
+        bottom:26px;
+        font-size:9px;
+        letter-spacing:6px;
+    }
+
+}
+
+/* =========================
+   SMALL HEIGHT
+========================= */
+
+@media(max-height:700px){
+
+    .content{
+        padding-top:20px;
+    }
+
+    .title{
+        font-size:41px;
+    }
+
+    .subtitle{
+        font-size:24px;
+    }
+
+    .divider{
+        margin:12px auto;
+    }
+
+    .message{
+        font-size:15px;
+    }
+
+    .message .highlight{
+        font-size:21px;
+    }
+
+    .signature{
+        margin-top:12px;
+        font-size:20px;
+    }
+
+    .continue-btn{
+        margin-top:9px;
+
+        width:190px;
+        height:44px;
+
+        font-size:17px;
+    }
+
+    .final-line{
+        bottom:55px;
+        font-size:17px;
+    }
+
+    .the-end{
+        bottom:22px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- SOFT LIGHT -->
+    <div class="light"></div>
+
+    <!-- STARS -->
+    <div class="star star1">✦</div>
+    <div class="star star2">✦</div>
+    <div class="star star3">✧</div>
+    <div class="star star4">✦</div>
+    <div class="star star5">✧</div>
+    <div class="star star6">✦</div>
+
+    <!-- HEARTS -->
+    <div class="heart heart1">♡</div>
+    <div class="heart heart2">♥</div>
+    <div class="heart heart3">♡</div>
+    <div class="heart heart4">♡</div>
+
+    <!-- PARTICLES -->
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+
+    <!-- NAV -->
+
+    <div class="nav">
+
+        <a href="Game.html">
+            ← Back
+        </a>
+
+        <a href="Bye.html">
+            Next →
+        </a>
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <main class="content">
+
+        <div class="label">
+            THE LAST PAGE
+        </div>
+
+        <div class="title">
+            And... That's a Wrap. ✨
+        </div>
+
+        <div class="subtitle">
+            Until the next little surprise. ❤️
+        </div>
+
+        <div class="divider">
+            <span>♥</span>
+        </div>
+
+        <div class="message">
+
+            So this was my little attempt to make
+            your special day a little more special.
+
+            <br><br>
+
+            I don't know which part made you smile,
+            which one made you laugh,
+            or which one you might remember later...
+
+            <br><br>
+
+            But if even for a moment,
+            this little journey brought a smile to your face,
+
+            <br>
+
+            <span class="highlight">
+                then it was completely worth it. ❤️
+            </span>
+
+        </div>
+
+
+        <!-- SIGNATURE -->
+
+        <div class="signature">
+
+            Just a small gift,
+            made with a lot of thought...
+
+            <br>
+
+            <span>— Shubhanshu ❤️</span>
+
+        </div>
+
+
+        <!-- CONTINUE
+             EXACTLY BELOW SHUBHANSHU -->
+
+        <a class="continue-btn" href="Bye.html">
+
+            Continue
+
+            <span>→</span>
+
+        </a>
+
+    </main>
+
+
+    <!-- FINAL LINE -->
+
+    <div class="final-line">
+
+        Some gifts are opened once...
+        <span>some are remembered. ✨</span>
+
+    </div>
+
+
+    <!-- THE END -->
+
+    <div class="the-end">
+
+        THE END • WITH A LITTLE SMILE ❤️
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Game ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:
+        radial-gradient(circle at 50% 40%,
+        rgba(255,105,145,.16),
+        transparent 35%),
+        radial-gradient(circle at 20% 80%,
+        rgba(255,190,90,.08),
+        transparent 30%),
+        #08040d;
+
+    color:#f5dfc4;
+    font-family:"Cormorant Garamond",serif;
+}
+
+/* PAGE */
+
+.page{
+    width:100%;
+    height:100svh;
+    min-height:560px;
+
+    position:relative;
+    overflow:hidden;
+
+    border:2px solid rgba(226,151,171,.55);
+    border-radius:7px;
+
+    padding:0 16px;
+}
+
+/* GLOW */
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    filter:blur(45px);
+}
+
+.glow1{
+    width:220px;
+    height:220px;
+    background:#ef7898;
+    opacity:.10;
+    top:20%;
+    left:-100px;
+}
+
+.glow2{
+    width:240px;
+    height:240px;
+    background:#ffbd5c;
+    opacity:.07;
+    bottom:5%;
+    right:-110px;
+}
+
+/* STARS */
+
+.star{
+    position:absolute;
+    color:#ffd66e;
+    text-shadow:0 0 10px #ffc45c;
+    opacity:.8;
+    animation:twinkle 2.5s infinite alternate;
+    pointer-events:none;
+}
+
+.s1{top:14%;left:10%;font-size:15px;}
+.s2{top:24%;right:11%;font-size:20px;animation-delay:.7s;}
+.s3{top:55%;left:7%;font-size:12px;animation-delay:1.2s;}
+.s4{top:68%;right:9%;font-size:16px;animation-delay:.3s;}
+.s5{bottom:14%;left:14%;font-size:12px;animation-delay:1.5s;}
+.s6{bottom:9%;right:14%;font-size:18px;animation-delay:.8s;}
+
+@keyframes twinkle{
+    from{
+        opacity:.3;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.15);
+    }
+}
+
+/* HEARTS */
+
+.heart{
+    position:absolute;
+    color:#e97f9b;
+    opacity:.55;
+    pointer-events:none;
+    animation:float 4s ease-in-out infinite;
+}
+
+.h1{
+    top:28%;
+    left:8%;
+    font-size:29px;
+}
+
+.h2{
+    top:36%;
+    right:8%;
+    font-size:24px;
+    animation-delay:1s;
+}
+
+.h3{
+    bottom:22%;
+    left:10%;
+    font-size:21px;
+    animation-delay:1.7s;
+}
+
+.h4{
+    bottom:20%;
+    right:11%;
+    font-size:28px;
+    animation-delay:.6s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0) rotate(-4deg);
+    }
+    50%{
+        transform:translateY(-10px) rotate(4deg);
+    }
+}
+
+/* NAV */
+
+.nav{
+    height:58px;
+
+    display:grid;
+    grid-template-columns:70px 1fr 70px;
+    align-items:center;
+
+    border-bottom:1px solid rgba(230,160,165,.25);
+
+    position:relative;
+    z-index:5;
+}
+
+.nav a{
+    color:#ee9bad;
+    font-family:"Dancing Script",cursive;
+    font-size:17px;
+    text-decoration:underline;
+    text-underline-offset:4px;
+}
+
+.back{
+    text-align:left;
+}
+
+.next{
+    text-align:right;
+}
+
+.nav-title{
+    text-align:center;
+    white-space:nowrap;
+
+    font-family:"Dancing Script",cursive;
+    font-size:18px;
+
+    color:#ead5b2;
+}
+
+/* MAIN */
+
+.main{
+    position:relative;
+    z-index:2;
+
+    height:calc(100% - 58px);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    text-align:center;
+
+    padding-top:30px;
+}
+
+/* SMALL LABEL */
+
+.label{
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:13px;
+    letter-spacing:5px;
+
+    color:#d8b98d;
+
+    margin-bottom:10px;
+
+    text-transform:uppercase;
+}
+
+/* TITLE */
+
+.title{
+    font-family:"Dancing Script",cursive;
+
+    font-size:48px;
+    line-height:1;
+
+    color:#ffd88c;
+
+    text-shadow:
+        0 0 9px rgba(255,210,130,.6),
+        0 0 20px rgba(255,170,90,.22);
+}
+
+.subtitle{
+    font-family:"Dancing Script",cursive;
+
+    font-size:30px;
+
+    color:#ee91a7;
+
+    margin-top:7px;
+}
+
+/* DIVIDER */
+
+.divider{
+    width:55%;
+    max-width:300px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    margin:17px auto 20px;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    height:1px;
+    flex:1;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(228,142,159,.7),
+        transparent
+    );
+}
+
+.divider span{
+    color:#ef91a8;
+    font-size:17px;
+}
+
+/* MESSAGE */
+
+.message{
+    max-width:520px;
+    width:92%;
+
+    font-size:20px;
+    line-height:1.35;
+
+    color:#eadbc8;
+}
+
+.message strong{
+    color:#f3a0b4;
+    font-weight:600;
+}
+
+/* QUESTION */
+
+.question{
+    margin-top:20px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:31px;
+
+    color:#f5d9ae;
+
+    text-shadow:0 0 8px rgba(255,210,140,.2);
+}
+
+/* BUTTON AREA */
+
+.game-area{
+    width:100%;
+    max-width:470px;
+
+    height:150px;
+
+    position:relative;
+
+    margin-top:17px;
+}
+
+/* BUTTONS */
+
+.btn{
+    position:absolute;
+
+    border:none;
+
+    font-family:"Cormorant Garamond",serif;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:
+        transform .18s ease,
+        box-shadow .2s ease;
+}
+
+/* YES */
+
+.yes{
+    left:50%;
+    top:15px;
+
+    transform:translateX(-105%);
+
+    width:105px;
+    height:48px;
+
+    border-radius:25px;
+
+    background:linear-gradient(
+        135deg,
+        #f18da2,
+        #ffb09f
+    );
+
+    color:#35141d;
+
+    font-size:20px;
+
+    box-shadow:
+        0 0 15px rgba(241,130,155,.35);
+}
+
+.yes:hover{
+    transform:translateX(-105%) scale(1.06);
+
+    box-shadow:
+        0 0 25px rgba(241,130,155,.55);
+}
+
+/* NO */
+
+.no{
+    left:50%;
+    top:15px;
+
+    transform:translateX(5%);
+
+    width:105px;
+    height:48px;
+
+    border-radius:25px;
+
+    background:rgba(30,10,20,.7);
+
+    border:1px solid rgba(230,145,165,.7);
+
+    color:#e8b9c2;
+
+    font-size:20px;
+
+    z-index:10;
+}
+
+/* NOTE */
+
+.note{
+    margin-top:5px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:18px;
+
+    color:#cdaea0;
+
+    opacity:.85;
+}
+
+/* BOTTOM */
+
+.bottom-message{
+    position:absolute;
+
+    bottom:25px;
+    left:0;
+    right:0;
+
+    text-align:center;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:20px;
+
+    color:#d9bd9c;
+}
+
+.bottom-message span{
+    color:#ef91a8;
+}
+
+/* YES POPUP */
+
+.success{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(5,2,9,.88);
+
+    backdrop-filter:blur(7px);
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    z-index:100;
+}
+
+.success-box{
+    width:82%;
+    max-width:390px;
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    border:1px solid rgba(240,164,174,.65);
+
+    border-radius:20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,120,150,.18),
+            rgba(30,8,18,.96)
+        );
+
+    box-shadow:
+        0 0 45px rgba(239,126,155,.2);
+}
+
+.success-icon{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.success-title{
+    font-family:"Dancing Script",cursive;
+    font-size:35px;
+    color:#ffd995;
+}
+
+.success-text{
+    margin-top:10px;
+
+    font-size:18px;
+    line-height:1.4;
+
+    color:#ead9c8;
+}
+
+.continue{
+    display:inline-flex;
+
+    margin-top:20px;
+
+    padding:11px 24px;
+
+    border-radius:25px;
+
+    background:#ef91a5;
+
+    color:#35141d;
+
+    text-decoration:none;
+
+    font-size:18px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .page{
+        padding:0 12px;
+    }
+
+    .nav{
+        height:55px;
+        grid-template-columns:60px 1fr 60px;
+    }
+
+    .nav a{
+        font-size:16px;
+    }
+
+    .nav-title{
+        font-size:16px;
+    }
+
+    .main{
+        padding-top:27px;
+    }
+
+    .label{
+        font-size:11px;
+        letter-spacing:4px;
+    }
+
+    .title{
+        font-size:43px;
+    }
+
+    .subtitle{
+        font-size:27px;
+    }
+
+    .message{
+        font-size:18px;
+        line-height:1.35;
+    }
+
+    .question{
+        font-size:28px;
+        margin-top:17px;
+    }
+
+    .game-area{
+        height:145px;
+    }
+
+    .yes,
+    .no{
+        width:95px;
+        height:45px;
+        font-size:18px;
+    }
+
+    .note{
+        font-size:16px;
+    }
+
+    .bottom-message{
+        font-size:17px;
+        bottom:19px;
+    }
+}
+
+/* SHORT HEIGHT */
+
+@media(max-height:700px){
+
+    .main{
+        padding-top:18px;
+    }
+
+    .label{
+        margin-bottom:6px;
+    }
+
+    .title{
+        font-size:38px;
+    }
+
+    .subtitle{
+        font-size:24px;
+    }
+
+    .divider{
+        margin:11px auto 12px;
+    }
+
+    .message{
+        font-size:16px;
+    }
+
+    .question{
+        font-size:24px;
+        margin-top:12px;
+    }
+
+    .game-area{
+        height:125px;
+        margin-top:10px;
+    }
+
+    .bottom-message{
+        bottom:12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- GLOW -->
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+
+    <!-- STARS -->
+
+    <div class="star s1">✦</div>
+    <div class="star s2">✦</div>
+    <div class="star s3">✧</div>
+    <div class="star s4">✦</div>
+    <div class="star s5">✧</div>
+    <div class="star s6">✦</div>
+
+
+    <!-- HEARTS -->
+
+    <div class="heart h1">♡</div>
+    <div class="heart h2">♥</div>
+    <div class="heart h3">♡</div>
+    <div class="heart h4">♡</div>
+
+
+    <!-- NAV -->
+
+    <div class="nav">
+
+        <a class="back" href="Ending3.html">
+            ← Back
+        </a>
+
+        <div class="nav-title">
+            A Little Wish for You, Juhi Ma'am ❤️
+        </div>
+
+        <a class="next" href="End.html">
+            Next →
+        </a>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="label">
+            ONE LAST LITTLE GAME
+        </div>
+
+        <div class="title">
+            A Tiny Question
+        </div>
+
+        <div class="subtitle">
+            Just for you... ♡
+        </div>
+
+
+        <div class="divider">
+            <span>♥</span>
+        </div>
+
+
+        <div class="message">
+
+            I hope that somewhere while opening
+            all these little surprises...
+
+            <br><br>
+
+            <strong>
+                I earned a beautiful smile on your face. ❤️
+            </strong>
+
+        </div>
+
+
+        <div class="question">
+            Did I? ✨
+        </div>
+
+
+        <!-- GAME -->
+
+        <div class="game-area" id="gameArea">
+
+            <button class="btn yes" id="yesBtn">
+                YES ❤️
+            </button>
+
+            <button class="btn no" id="noBtn">
+                NO 😌
+            </button>
+
+        </div>
+
+
+        <div class="note">
+            Be honest... if you can catch the NO button. 😄
+        </div>
+
+    </main>
+
+
+    <!-- BOTTOM -->
+
+    <div class="bottom-message">
+        One smile is all I hoped for... <span>♥</span>
+    </div>
+
+
+    <!-- SUCCESS -->
+
+    <div class="success" id="success">
+
+        <div class="success-box">
+
+            <div class="success-icon">
+                🥹❤️
+            </div>
+
+            <div class="success-title">
+                Mission Successful!
+            </div>
+
+            <div class="success-text">
+                Then this little surprise
+                was absolutely worth it. ✨
+                <br><br>
+                Ready for the final moment?
+            </div>
+
+            <a class="continue" href="End.html">
+                Continue → ❤️
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   YES BUTTON
+========================= */
+
+const yesBtn = document.getElementById("yesBtn");
+const success = document.getElementById("success");
+
+yesBtn.addEventListener("click", function(){
+
+    success.style.display = "flex";
+
+});
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+const noBtn = document.getElementById("noBtn");
+const gameArea = document.getElementById("gameArea");
+
+
+function moveNoButton(){
+
+    const areaWidth = gameArea.clientWidth;
+    const areaHeight = gameArea.clientHeight;
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX = areaWidth - buttonWidth;
+    const maxY = areaHeight - buttonHeight;
+
+    const randomX = Math.max(
+        0,
+        Math.random() * maxX
+    );
+
+    const randomY = Math.max(
+        0,
+        Math.random() * maxY
+    );
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    noBtn.style.transform = "none";
+}
+
+
+/* DESKTOP */
+
+noBtn.addEventListener("mouseenter", function(){
+    moveNoButton();
+});
+
+
+/* MOBILE */
+
+noBtn.addEventListener("touchstart", function(e){
+
+    e.preventDefault();
+
+    moveNoButton();
+
+});
+
+
+/* EXTRA SAFETY:
+   If finger/mouse gets close */
+
+gameArea.addEventListener("mousemove", function(e){
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const distanceX =
+        Math.abs(
+            e.clientX -
+            (rect.left + rect.width / 2)
+        );
+
+    const distanceY =
+        Math.abs(
+            e.clientY -
+            (rect.top + rect.height / 2)
+        );
+
+    if(distanceX < 70 && distanceY < 55){
+        moveNoButton();
+    }
+
+});
+
+
+/* Prevent NO click */
+
+noBtn.addEventListener("click", function(e){
+
+    e.preventDefault();
+
+    moveNoButton();
+
+});
+
+</script>
+
+</body>
+</html>

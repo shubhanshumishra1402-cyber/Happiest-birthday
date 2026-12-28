@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Grand Prize ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:#050207;
+    color:#f7e6ca;
+    font-family:"Cormorant Garamond",serif;
+}
+
+#app{
+    position:relative;
+    width:100%;
+    height:100svh;
+    overflow:hidden;
+    background:#07040a;
+}
+
+
+/* =====================================================
+   OPENING PHOTO
+===================================================== */
+
+.photo-screen{
+    position:absolute;
+    inset:0;
+    z-index:50;
+    background:#050207;
+    overflow:hidden;
+
+    transition:
+        opacity 1.5s ease,
+        transform 2s ease,
+        filter 2s ease;
+}
+
+.photo-screen img{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:center;
+
+    transform:scale(1.04);
+
+    animation:slowZoom 9s ease-in-out forwards;
+}
+
+@keyframes slowZoom{
+
+    0%{
+        transform:scale(1.04);
+    }
+
+    100%{
+        transform:scale(1.12);
+    }
+
+}
+
+.photo-overlay{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.05),
+            rgba(0,0,0,.25) 40%,
+            rgba(0,0,0,.92)
+        );
+}
+
+.photo-title{
+    position:absolute;
+
+    bottom:10%;
+
+    width:100%;
+
+    padding:20px;
+
+    text-align:center;
+
+    text-shadow:
+        0 3px 25px #000;
+}
+
+.photo-title small{
+    display:block;
+
+    letter-spacing:6px;
+
+    font-size:11px;
+
+    color:#e7c78b;
+
+    margin-bottom:15px;
+}
+
+.photo-title h1{
+    font-family:"Dancing Script",cursive;
+
+    font-size:45px;
+
+    color:#fff1d1;
+}
+
+.photo-title p{
+    margin-top:9px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:24px;
+
+    color:#f09bb3;
+}
+
+.start-btn{
+    margin-top:25px;
+
+    padding:15px 32px;
+
+    border-radius:40px;
+
+    border:1px solid rgba(255,211,133,.8);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(121,18,55,.9),
+            rgba(55,7,27,.95)
+        );
+
+    color:#ffe3a6;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:16px;
+
+    letter-spacing:3px;
+
+    box-shadow:
+        0 0 20px rgba(255,175,90,.25),
+        0 0 45px rgba(255,100,150,.1),
+        inset 0 0 15px rgba(255,255,255,.05);
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.start-btn:active{
+    transform:scale(.94);
+}
+
+
+/* =====================================================
+   GAME
+===================================================== */
+
+.game{
+    position:absolute;
+    inset:0;
+
+    opacity:0;
+
+    transition:opacity 1.5s ease;
+
+    overflow:hidden;
+
+    background:#08050b;
+}
+
+.game-bg{
+    position:absolute;
+
+    inset:-25px;
+
+    background:
+        linear-gradient(
+            rgba(8,2,10,.78),
+            rgba(8,2,10,.95)
+        ),
+        url("Juhi.jpg") center/cover no-repeat;
+
+    filter:blur(12px);
+
+    transform:scale(1.08);
+}
+
+.game::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        radial-gradient(
+            circle at 50% 42%,
+            rgba(255,105,145,.16),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 50% 85%,
+            rgba(255,180,70,.09),
+            transparent 30%
+        );
+}
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+.particle{
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#ffd777;
+
+    box-shadow:
+        0 0 10px #ffd777;
+
+    animation:
+        floatUp 8s linear infinite;
+
+    opacity:.6;
+
+    z-index:3;
+}
+
+.p1{
+    left:12%;
+    bottom:-5%;
+    animation-delay:0s;
+}
+
+.p2{
+    left:27%;
+    bottom:-5%;
+    animation-delay:2s;
+}
+
+.p3{
+    left:45%;
+    bottom:-5%;
+    animation-delay:4s;
+}
+
+.p4{
+    left:66%;
+    bottom:-5%;
+    animation-delay:1s;
+}
+
+.p5{
+    left:84%;
+    bottom:-5%;
+    animation-delay:3s;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.7;
+    }
+
+    100%{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header{
+    position:relative;
+
+    z-index:10;
+
+    text-align:center;
+
+    padding-top:30px;
+}
+
+.header .mini{
+
+    font-size:10px;
+
+    letter-spacing:6px;
+
+    color:#bca47c;
+}
+
+.header h1{
+
+    margin-top:7px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:43px;
+
+    color:#ffd78c;
+
+    text-shadow:
+        0 0 15px rgba(255,200,110,.4);
+}
+
+.header p{
+
+    margin-top:3px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:22px;
+
+    color:#ef91a9;
+}
+
+
+/* =====================================================
+   SPIN COUNTER
+===================================================== */
+
+.spin-counter{
+
+    position:relative;
+
+    z-index:10;
+
+    margin:14px auto 0;
+
+    width:155px;
+
+    padding:7px 12px;
+
+    border:1px solid rgba(238,180,110,.4);
+
+    border-radius:30px;
+
+    background:rgba(20,5,15,.7);
+
+    text-align:center;
+
+    box-shadow:
+        0 0 20px rgba(255,180,90,.08);
+}
+
+.spin-counter span{
+
+    display:block;
+
+    font-size:9px;
+
+    letter-spacing:3px;
+
+    color:#bba47f;
+}
+
+.spin-counter strong{
+
+    display:block;
+
+    margin-top:2px;
+
+    font-size:22px;
+
+    color:#ffd887;
+}
+
+
+/* =====================================================
+   WHEEL AREA
+===================================================== */
+
+.wheel-area{
+
+    position:absolute;
+
+    z-index:8;
+
+    top:28%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:300px;
+    height:300px;
+}
+
+
+/* =====================================================
+   WHEEL GLOW
+===================================================== */
+
+.wheel-glow{
+
+    position:absolute;
+
+    inset:-25px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,185,90,.25),
+            transparent 65%
+        );
+
+    filter:blur(15px);
+
+    animation:
+        pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow{
+
+    0%,100%{
+        opacity:.45;
+        transform:scale(.92);
+    }
+
+    50%{
+        opacity:.9;
+        transform:scale(1.08);
+    }
+
+}
+
+
+/* =====================================================
+   WHEEL
+===================================================== */
+
+.wheel{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    border:5px solid #d9a758;
+
+    background:
+        conic-gradient(
+            #641734 0deg 72deg,
+            #321027 72deg 144deg,
+            #7b2042 144deg 216deg,
+            #38112b 216deg 288deg,
+            #691936 288deg 360deg
+        );
+
+    box-shadow:
+
+        0 0 0 5px rgba(255,210,130,.12),
+
+        0 0 30px rgba(255,170,80,.3),
+
+        0 0 60px rgba(255,100,130,.08),
+
+        inset 0 0 30px rgba(0,0,0,.75);
+
+    transition:
+        transform 5s cubic-bezier(.12,.8,.12,1);
+
+    overflow:hidden;
+}
+
+.wheel::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    background:
+        repeating-conic-gradient(
+            rgba(255,220,150,.5) 0deg 1deg,
+            transparent 1deg 72deg
+        );
+}
+
+
+/* =====================================================
+   PRIZE ICONS
+===================================================== */
+
+.prize-icon{
+
+    position:absolute;
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:34px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.13),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid rgba(255,220,150,.35);
+
+    box-shadow:
+        0 0 18px rgba(255,180,80,.12);
+
+    z-index:3;
+
+    transition:.3s;
+}
+
+
+/* TOP */
+
+.i1{
+
+    top:17px;
+    left:50%;
+
+    transform:translateX(-50%);
+}
+
+
+/* TOP RIGHT */
+
+.i2{
+
+    top:20%;
+    right:23px;
+
+}
+
+
+/* BOTTOM RIGHT */
+
+.i3{
+
+    bottom:23px;
+    right:28px;
+
+}
+
+
+/* BOTTOM LEFT */
+
+.i4{
+
+    bottom:23px;
+    left:28px;
+
+}
+
+
+/* TOP LEFT */
+
+.i5{
+
+    top:20%;
+    left:23px;
+
+}
+
+
+/* =====================================================
+   CENTER
+===================================================== */
+
+.wheel-center{
+
+    position:absolute;
+
+    width:76px;
+    height:76px;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffd98a,
+            #b65b35 55%,
+            #4d1029
+        );
+
+    border:3px solid #ffe1a2;
+
+    box-shadow:
+        0 0 20px rgba(255,200,100,.5),
+        inset 0 0 12px rgba(0,0,0,.25);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    color:#fff2cc;
+
+    font-weight:bold;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    z-index:5;
+}
+
+
+/* =====================================================
+   POINTER
+===================================================== */
+
+.pointer{
+
+    position:absolute;
+
+    z-index:20;
+
+    top:-16px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:0;
+    height:0;
+
+    border-left:14px solid transparent;
+    border-right:14px solid transparent;
+
+    border-top:32px solid #ffe0a0;
+
+    filter:
+        drop-shadow(
+            0 0 8px rgba(255,200,100,.8)
+        );
+}
+
+
+/* =====================================================
+   SPIN BUTTON
+===================================================== */
+
+.spin-button{
+
+    position:absolute;
+
+    z-index:15;
+
+    top:66%;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:225px;
+
+    padding:15px;
+
+    border-radius:40px;
+
+    border:1px solid rgba(255,211,140,.7);
+
+    background:
+        linear-gradient(
+            135deg,
+            #8d2448,
+            #4d102b
+        );
+
+    color:#ffe6ad;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:17px;
+
+    letter-spacing:3px;
+
+    box-shadow:
+        0 0 25px rgba(220,90,120,.25),
+        inset 0 0 15px rgba(255,255,255,.06);
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.spin-button:active{
+
+    transform:translateX(-50%) scale(.94);
+}
+
+.spin-button:disabled{
+
+    opacity:.4;
+}
+
+
+/* =====================================================
+   COLLECTION
+===================================================== */
+
+.collection{
+
+    position:absolute;
+
+    z-index:10;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:92%;
+
+    max-width:440px;
+
+    text-align:center;
+}
+
+.collection-title{
+
+    font-size:11px;
+
+    letter-spacing:4px;
+
+    color:#bca47d;
+}
+
+.progress{
+
+    margin-top:7px;
+
+    height:5px;
+
+    width:100%;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:10px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+
+    height:100%;
+
+    width:0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b34c70,
+            #ffd27f
+        );
+
+    box-shadow:
+        0 0 10px rgba(255,190,100,.5);
+
+    transition:
+        width .7s ease;
+}
+
+.collection-count{
+
+    margin-top:5px;
+
+    font-size:12px;
+
+    color:#e9cfaa;
+}
+
+
+/* =====================================================
+   PRIZE MODAL
+===================================================== */
+
+.modal{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:100;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(3,1,5,.8);
+
+    backdrop-filter:blur(12px);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.5s;
+}
+
+.modal.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.prize-box{
+
+    width:88%;
+
+    max-width:390px;
+
+    padding:30px 20px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,201,125,.55);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(70,13,38,.97),
+            rgba(18,4,17,.98)
+        );
+
+    box-shadow:
+        0 0 60px rgba(255,140,100,.2),
+        inset 0 0 30px rgba(255,255,255,.03);
+
+    text-align:center;
+
+    transform:scale(.75);
+
+    transition:
+        .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal.show .prize-box{
+
+    transform:scale(1);
+}
+
+.prize-box .small{
+
+    font-size:10px;
+
+    letter-spacing:5px;
+
+    color:#c5a878;
+}
+
+.prize-box h2{
+
+    margin:8px 0 5px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:38px;
+
+    color:#ffd98d;
+}
+
+.prize-box p{
+
+    color:#e7b4c3;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:22px;
+}
+
+.prizes{
+
+    margin-top:20px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:9px;
+}
+
+.prize-item{
+
+    padding:10px 5px;
+
+    border-radius:13px;
+
+    border:1px solid rgba(255,190,110,.25);
+
+    background:rgba(255,255,255,.04);
+
+    color:#f4dfbd;
+
+    font-size:15px;
+
+    animation:
+        prizePop .5s both;
+}
+
+@keyframes prizePop{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(15px)
+            scale(.8);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+
+}
+
+.close-btn{
+
+    margin-top:20px;
+
+    padding:11px 30px;
+
+    border-radius:30px;
+
+    border:1px solid #d89b61;
+
+    background:#651733;
+
+    color:#ffe2aa;
+
+    font-family:"Cormorant Garamond",serif;
+
+    cursor:pointer;
+}
+
+
+/* =====================================================
+   FINAL SCREEN
+===================================================== */
+
+.final-screen{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:200;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #541435 0%,
+            #190713 35%,
+            #08030a 72%
+        );
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:1s;
+
+    padding:20px;
+}
+
+.final-screen::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:12%;
+
+    border:1px solid rgba(255,196,115,.18);
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 60px rgba(255,130,150,.08);
+
+    animation:
+        finalGlow 4s ease-in-out infinite;
+}
+
+@keyframes finalGlow{
+
+    0%,100%{
+        transform:scale(.95);
+        opacity:.4;
+    }
+
+    50%{
+        transform:scale(1.05);
+        opacity:1;
+    }
+
+}
+
+.final-screen.show{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.final-screen small{
+
+    position:relative;
+
+    z-index:2;
+
+    letter-spacing:5px;
+
+    color:#c4a477;
+}
+
+.final-screen h1{
+
+    position:relative;
+
+    z-index:2;
+
+    margin:15px 0;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:65px;
+
+    color:#ffd98c;
+
+    text-shadow:
+        0 0 25px rgba(255,190,100,.5);
+}
+
+.final-screen p{
+
+    position:relative;
+
+    z-index:2;
+
+    width:88%;
+
+    max-width:420px;
+
+    font-size:20px;
+
+    line-height:1.5;
+
+    color:#ead9c6;
+}
+
+.final-screen strong{
+
+    position:relative;
+
+    z-index:2;
+
+    display:block;
+
+    margin-top:20px;
+
+    font-family:"Dancing Script",cursive;
+
+    font-size:29px;
+
+    color:#ed91aa;
+}
+
+
+/* =====================================================
+   FINAL CONTINUE
+===================================================== */
+
+.final-continue{
+
+    position:relative;
+
+    z-index:5;
+
+    margin-top:35px;
+
+    padding:14px 38px;
+
+    border-radius:40px;
+
+    border:1px solid rgba(255,211,140,.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            #8d2448,
+            #4d102b
+        );
+
+    color:#ffe6ad;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:16px;
+
+    letter-spacing:3px;
+
+    text-decoration:none;
+
+    box-shadow:
+        0 0 25px rgba(220,90,120,.25),
+        0 0 45px rgba(255,190,100,.08);
+
+    transition:.3s;
+}
+
+.final-continue:active{
+
+    transform:scale(.94);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:600px){
+
+    .photo-title h1{
+        font-size:42px;
+    }
+
+    .photo-title p{
+        font-size:22px;
+    }
+
+    .header{
+        padding-top:27px;
+    }
+
+    .header h1{
+        font-size:39px;
+    }
+
+    .wheel-area{
+
+        top:29%;
+
+        width:285px;
+        height:285px;
+    }
+
+    .spin-button{
+        top:66%;
+    }
+
+    .final-screen h1{
+        font-size:55px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div id="app">
+
+
+<!-- =====================================================
+     OPENING PHOTO
+===================================================== -->
+
+<section class="photo-screen"
+         id="photoScreen">
+
+    <img src="Juhi.jpg"
+         alt="Birthday Memory">
+
+    <div class="photo-overlay"></div>
+
+    <div class="photo-title">
+
+        <small>
+            THE FINAL SURPRISE
+        </small>
+
+        <h1>
+            Something special awaits... ✨
+        </h1>
+
+        <p>
+            Are you ready?
+        </p>
+
+        <button class="start-btn"
+                onclick="openGrandPrize()">
+
+            OPEN THE GRAND PRIZE
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GAME
+===================================================== -->
+
+<section class="game"
+         id="game">
+
+    <div class="game-bg"></div>
+
+
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="mini">
+            THE FINAL REVEAL
+        </div>
+
+        <h1>
+            The Grand Prize ✨
+        </h1>
+
+        <p>
+            22 little surprises are waiting...
+        </p>
+
+    </div>
+
+
+    <!-- SPIN COUNTER -->
+
+    <div class="spin-counter">
+
+        <span>
+            SPINS REMAINING
+        </span>
+
+        <strong id="spinCount">
+            5
+        </strong>
+
+    </div>
+
+
+    <!-- =================================================
+         WHEEL
+    ================================================= -->
+
+    <div class="wheel-area">
+
+        <div class="wheel-glow"></div>
+
+        <div class="pointer"></div>
+
+
+        <div class="wheel"
+             id="wheel">
+
+
+            <!-- CHOCOLATE -->
+
+            <div class="prize-icon i1">
+                🍫
+            </div>
+
+
+            <!-- BISCUIT -->
+
+            <div class="prize-icon i2">
+                🍪
+            </div>
+
+
+            <!-- KURKURE / SNACK -->
+
+            <div class="prize-icon i3">
+                🍟
+            </div>
+
+
+            <!-- CANDY -->
+
+            <div class="prize-icon i4">
+                🍬
+            </div>
+
+
+            <!-- DRINK -->
+
+            <div class="prize-icon i5">
+                🥤
+            </div>
+
+
+            <!-- CENTER -->
+
+            <div class="wheel-center">
+                SPIN
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- SPIN BUTTON -->
+
+    <button class="spin-button"
+            id="spinButton"
+            onclick="spinWheel()">
+
+        SPIN FOR A SURPRISE ✨
+
+    </button>
+
+
+    <!-- COLLECTION -->
+
+    <div class="collection">
+
+        <div class="collection-title">
+            YOUR BIRTHDAY COLLECTION
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-bar"
+                 id="progressBar">
+            </div>
+
+        </div>
+
+        <div class="collection-count"
+             id="collectionCount">
+
+            0 / 22 surprises collected
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PRIZE POPUP
+===================================================== -->
+
+<div class="modal"
+     id="prizeModal">
+
+    <div class="prize-box">
+
+        <div class="small">
+            GRAND PRIZE REVEAL
+        </div>
+
+        <h2>
+            You Won! 🎁
+        </h2>
+
+        <p id="prizeMessage">
+            Little surprises just for you ❤️
+        </p>
+
+        <div class="prizes"
+             id="prizes">
+        </div>
+
+        <button class="close-btn"
+                onclick="closePrize()">
+
+            CONTINUE →
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FINAL SCREEN
+===================================================== -->
+
+<div class="final-screen"
+     id="finalScreen">
+
+    <small>
+        THE GRAND PRIZE
+    </small>
+
+    <h1>
+        22 / 22 ❤️
+    </h1>
+
+    <p>
+        You collected every little surprise.
+        But this time, they won't stay on the screen...
+    </p>
+
+    <strong>
+        I'll give them to you in real life. ✨
+    </strong>
+
+
+    <a href="Game.html"
+       class="final-continue">
+
+        CONTINUE →
+
+    </a>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   22 REAL GIFTS
+===================================================== */
+
+const gifts = [
+
+    "₹5 Chips",
+    "Chocolate",
+    "Perk",
+    "Kurkure",
+    "Biscuit",
+
+    "₹5 Lays",
+    "Dairy Milk",
+    "5 Star",
+    "Munch",
+    "Eclairs",
+
+    "Oreo",
+    "Hide & Seek",
+    "Coconut Biscuit",
+    "Namkeen",
+    "Cream Biscuit",
+
+    "KitKat",
+    "Bar-One",
+    "Gems",
+    "Wafer",
+    "Toffee",
+
+    "Juice",
+    "One Final Surprise"
+
+];
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+let spins = 5;
+
+let collected = 0;
+
+let spinning = false;
+
+let currentRotation = 0;
+
+let wonGifts = [];
+
+
+/* =====================================================
+   EXACT 22 GIFTS
+=====================================================
+
+   Random order:
+
+   5 + 5 + 5 + 4 + 3 = 22
+
+===================================================== */
+
+let spinPlan = [5,5,5,4,3];
+
+spinPlan.sort(
+    () => Math.random() - 0.5
+);
+
+
+/* =====================================================
+   OPEN GRAND PRIZE
+===================================================== */
+
+function openGrandPrize(){
+
+    const photo =
+        document.getElementById("photoScreen");
+
+    const game =
+        document.getElementById("game");
+
+
+    photo.style.opacity = "0";
+
+    photo.style.filter = "blur(15px)";
+
+    photo.style.transform = "scale(1.08)";
+
+
+    setTimeout(()=>{
+
+        photo.style.display = "none";
+
+        game.style.opacity = "1";
+
+    },1400);
+
+}
+
+
+/* =====================================================
+   SPIN WHEEL
+===================================================== */
+
+function spinWheel(){
+
+    if(spinning || spins <= 0)
+        return;
+
+
+    spinning = true;
+
+
+    const wheel =
+        document.getElementById("wheel");
+
+    const button =
+        document.getElementById("spinButton");
+
+
+    button.disabled = true;
+
+
+    /*
+       Determine which spin this is.
+    */
+
+    const spinIndex =
+        5 - spins;
+
+
+    /*
+       Number of gifts for this spin.
+
+       IMPORTANT:
+       Wheel has NO numbers anymore.
+
+       This quantity is hidden.
+       The visual wheel only shows
+       different gift icons.
+    */
+
+    const giftCount =
+        spinPlan[spinIndex];
+
+
+    spins--;
+
+
+    document
+        .getElementById("spinCount")
+        .textContent = spins;
+
+
+    /*
+       Random wheel segment.
+
+       0 = Chocolate
+       1 = Biscuit
+       2 = Kurkure
+       3 = Candy
+       4 = Drink
+    */
+
+    const winningSegment =
+        Math.floor(Math.random() * 5);
+
+
+    const segmentAngle = 72;
+
+
+    /*
+       Add multiple full rotations.
+    */
+
+    const extraRotations =
+        1440 +
+        Math.floor(Math.random() * 360);
+
+
+    /*
+       Stop exactly on selected icon.
+    */
+
+    const targetAngle =
+        winningSegment *
+        segmentAngle;
+
+
+    currentRotation +=
+        extraRotations -
+        targetAngle;
+
+
+    wheel.style.transform =
+        `rotate(${currentRotation}deg)`;
+
+
+    setTimeout(()=>{
+
+        revealPrize(
+            giftCount,
+            winningSegment
+        );
+
+    },5000);
+
+}
+
+
+/* =====================================================
+   REVEAL PRIZE
+===================================================== */
+
+function revealPrize(
+    number,
+    winningSegment
+){
+
+    /*
+       Remaining gifts only.
+    */
+
+    const remaining =
+        gifts.filter(
+            gift => !wonGifts.includes(gift)
+        );
+
+
+    /*
+       EXACT quantity assigned
+       to this spin.
+    */
+
+    const selected =
+        remaining.slice(0,number);
+
+
+    selected.forEach(
+        gift => wonGifts.push(gift)
+    );
+
+
+    collected =
+        wonGifts.length;
+
+
+    updateCollection();
+
+
+    showPrize(
+        selected,
+        winningSegment
+    );
+
+
+    spinning = false;
+
+}
+
+
+/* =====================================================
+   SHOW PRIZE
+===================================================== */
+
+function showPrize(
+    items,
+    winningSegment
+){
+
+    const modal =
+        document.getElementById("prizeModal");
+
+    const box =
+        document.getElementById("prizes");
+
+    const message =
+        document.getElementById("prizeMessage");
+
+
+    box.innerHTML = "";
+
+
+    /*
+       Show how many surprises
+       were actually won.
+    */
+
+    message.textContent =
+        `${items.length} little surprises just for you ❤️`;
+
+
+    items.forEach(
+        (item,index)=>{
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "prize-item";
+
+
+            div.style.animationDelay =
+                `${index * .12}s`;
+
+
+            div.innerHTML =
+                `🎁 ${item}`;
+
+
+            box.appendChild(div);
+
+        }
+    );
+
+
+    modal.classList.add("show");
+
+}
+
+
+/* =====================================================
+   CLOSE PRIZE
+===================================================== */
+
+function closePrize(){
+
+    document
+        .getElementById("prizeModal")
+        .classList.remove("show");
+
+
+    /*
+       Fifth spin completed.
+
+       Because:
+
+       5 + 5 + 5 + 4 + 3
+       = 22
+
+       Final is ALWAYS 22/22.
+    */
+
+    if(spins <= 0){
+
+        setTimeout(()=>{
+
+            document
+                .getElementById("finalScreen")
+                .classList.add("show");
+
+        },500);
+
+    }
+
+    else{
+
+        document
+            .getElementById("spinButton")
+            .disabled = false;
+
+    }
+
+}
+
+
+/* =====================================================
+   COLLECTION PROGRESS
+===================================================== */
+
+function updateCollection(){
+
+    document
+        .getElementById("collectionCount")
+        .textContent =
+        `${collected} / 22 surprises collected`;
+
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+        `${(collected / 22) * 100}%`;
+
+}
+
+
+/* =====================================================
+   INITIAL
+===================================================== */
+
+updateCollection();
+
+</script>
+
+</body>
+</html>

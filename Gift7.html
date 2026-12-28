@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arun Jain Top 5 Songs For You</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1a1025 0%, #2d1b4e 45%, #4a235a 100%);
+      color: #fff;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffd6e0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 133, 162, 0.25);
+      border-color: #ff9eb5;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(255, 182, 193, 0.18);
+      color: #ffd1dc;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 700;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #fff, #ffd6e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 22px;
+    }
+
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .song-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+    }
+
+    .song-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .song-btn.active {
+      background: linear-gradient(135deg, rgba(255, 126, 179, 0.32), rgba(142, 68, 173, 0.4));
+      border-color: #ff9eb5;
+      box-shadow: 0 8px 20px rgba(255, 126, 179, 0.25);
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .song-btn.active .num {
+      background: #ff85a2;
+      color: #1a1025;
+    }
+
+    .song-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .song-artist {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 2px;
+    }
+
+    .status-icon {
+      font-size: 16px;
+      width: 28px;
+      text-align: center;
+    }
+
+    .now-playing {
+      margin-top: 22px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 13px;
+      color: #ffd6e0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .eq {
+      display: none;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .eq.show {
+      display: flex;
+    }
+
+    .eq span {
+      width: 3px;
+      background: #ff85a2;
+      border-radius: 2px;
+      animation: bounce 0.8s infinite ease-in-out alternate;
+    }
+
+    .eq span:nth-child(2) { animation-delay: 0.2s; }
+    .eq span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.48);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="top-nav">
+      <a class="nav-btn" href="Gift6.Html">← Back</a>
+      <a class="nav-btn" href="Gift8.Html">Next →</a>
+    </div>
+
+    <div class="badge">Made Just For You</div>
+    <h1>Arun Jain Top 5 Songs For You</h1>
+    <p class="subtitle">Because you love to listen to Arun Jain's songs</p>
+
+    <div class="song-list">
+      <button class="song-btn" onclick="toggleSong(0)">
+        <div class="left">
+          <div class="num">1</div>
+          <div>
+            <div class="song-title">Song1</div>
+            <div class="song-artist">Arun Jain</div>
+          </div>
+        </div>
+        <div class="status-icon" id="icon-0">&#9654;</div>
+      </button>
+
+      <button class="song-btn" onclick="toggleSong(1)">
+        <div class="left">
+          <div class="num">2</div>
+          <div>
+            <div class="song-title">Song2</div>
+            <div class="song-artist">Arun Jain</div>
+          </div>
+        </div>
+        <div class="status-icon" id="icon-1">&#9654;</div>
+      </button>
+
+      <button class="song-btn" onclick="toggleSong(2)">
+        <div class="left">
+          <div class="num">3</div>
+          <div>
+            <div class="song-title">Song3</div>
+            <div class="song-artist">Arun Jain</div>
+          </div>
+        </div>
+        <div class="status-icon" id="icon-2">&#9654;</div>
+      </button>
+
+      <button class="song-btn" onclick="toggleSong(3)">
+        <div class="left">
+          <div class="num">4</div>
+          <div>
+            <div class="song-title">Song4</div>
+            <div class="song-artist">Arun Jain</div>
+          </div>
+        </div>
+        <div class="status-icon" id="icon-3">&#9654;</div>
+      </button>
+
+      <button class="song-btn" onclick="toggleSong(4)">
+        <div class="left">
+          <div class="num">5</div>
+          <div>
+            <div class="song-title">Song5</div>
+            <div class="song-artist">Arun Jain</div>
+          </div>
+        </div>
+        <div class="status-icon" id="icon-4">&#9654;</div>
+      </button>
+    </div>
+
+    <div class="now-playing">
+      <div class="eq" id="eq">
+        <span></span><span></span><span></span>
+      </div>
+      <span id="status-text">Tap any button to play a song</span>
+    </div>
+
+    <p class="hint">Tip: Make sure Song1.mp3 – Song5.mp3 are in the same folder.</p>
+  </div>
+
+  <audio id="player"></audio>
+
+  <script>
+    const songs = [
+      { title: "Song1", src: "Song1.mp3" },
+      { title: "Song2", src: "Song2.mp3" },
+      { title: "Song3", src: "Song3.mp3" },
+      { title: "Song4", src: "Song4.mp3" },
+      { title: "Song5", src: "Song5.mp3" }
+    ];
+
+    const player = document.getElementById("player");
+    const statusText = document.getElementById("status-text");
+    const eq = document.getElementById("eq");
+    const buttons = document.querySelectorAll(".song-btn");
+    let currentIndex = -1;
+
+    function resetUI() {
+      buttons.forEach((btn, i) => {
+        btn.classList.remove("active");
+        document.getElementById(`icon-${i}`).innerHTML = "&#9654;";
+      });
+      eq.classList.remove("show");
+    }
+
+    function toggleSong(index) {
+      if (currentIndex === index && !player.paused) {
+        player.pause();
+        resetUI();
+        statusText.textContent = "Paused: " + songs[index].title;
+        return;
+      }
+
+      currentIndex = index;
+      player.src = songs[index].src;
+      player.play().then(() => {
+        resetUI();
+        buttons[index].classList.add("active");
+        document.getElementById(`icon-${index}`).innerHTML = "&#10074;&#10074;";
+        eq.classList.add("show");
+        statusText.textContent = "Now Playing: " + songs[index].title;
+      }).catch(() => {
+        resetUI();
+        statusText.textContent = "File not found: " + songs[index].src;
+      });
+    }
+
+    player.addEventListener("ended", () => {
+      resetUI();
+      statusText.textContent = "Song ended. Tap another!";
+      currentIndex = -1;
+    });
+  </script>
+
+</body>
+</html>
